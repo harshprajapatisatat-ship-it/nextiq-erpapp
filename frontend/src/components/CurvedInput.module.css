@@ -1,0 +1,109 @@
+/* ══════════════════════════════════════════════════════════════
+   CurvedInput — a "bent" glass capsule (email input + button)
+   whose top/bottom edges bow outward, echoing a curved/spherical
+   surface. `bend` controls how pronounced the bow is; when `bend`
+   is 0 the component falls back to a flat rounded-rect (`cornerRadius`)
+   with no SVG mask, matching the react-bits "flat" preset.
+   ══════════════════════════════════════════════════════════════ */
+
+.wrap {
+  position: relative;
+  margin: 0 auto;
+  max-width: min(100%, calc(100vw - 64px));
+}
+
+/* Curved glass fill, clipped to the bent capsule path */
+.shape {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Flat (non-bend) fill — plain rounded rect, no mask needed */
+.flatShape {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Stroke outline, drawn on top so it isn't clipped away */
+.outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Foreground input row */
+.row {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  width: calc(100% - 12px);
+  gap: 8px;
+  padding: 0 6px 0 22px;
+}
+
+.icon {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-matter);
+}
+
+.input::placeholder {
+  color: currentColor;
+  opacity: 0.5;
+}
+
+.btn {
+  flex-shrink: 0;
+  height: calc(100% - 12px);
+  padding: 0 22px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-matter);
+  font-weight: 500;
+  border-style: solid;
+  transition: filter 0.25s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .row {
+    padding: 0 4px 0 18px;
+    gap: 6px;
+  }
+
+  .btn {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn {
+    padding: 0 13px;
+  }
+}

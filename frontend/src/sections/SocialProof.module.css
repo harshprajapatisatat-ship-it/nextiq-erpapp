@@ -1,0 +1,166 @@
+/* ── Outer section ──────────────────────────────────────── */
+.section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: 96px 0 0;
+  /* overflow: visible so physics pills that spawn above can be rendered */
+  overflow: visible;
+  border-top-left-radius: 56px;
+  border-top-right-radius: 56px;
+  box-shadow: 0 -8px 80px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  min-height: 700px;
+  scroll-margin-top: 100px;
+}
+
+/* ── Heading block ──────────────────────────────────────── */
+.headWrap {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.heading {
+  font-family: var(--font-season-mix);
+  font-size: clamp(40px, 5vw, 96px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--color-tx);
+  margin: 0;
+}
+
+/* ── Logo marquee strip ─────────────────────────────────── */
+.logosOuter {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  overflow: hidden;
+  padding: 52px 0 64px;
+  border-top: 1px solid var(--color-st);
+  /* Push to the bottom of the flex section, leaving pill area above */
+  margin-top: auto;
+}
+
+.logosTrack {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: scrollLeft 40s linear infinite;
+}
+
+.logoItem {
+  display: flex;
+  align-items: center;
+  padding: 0 52px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* Customer logos mix wide wordmarks (Wabsus, Krian) with square marks
+   (Khetan, hp, SMVS). One uniform height makes the square marks read as
+   tiny next to the wordmarks, so size by shape instead: wordmarks get less
+   height, square marks more, which lands them at comparable optical weight.
+   Width always follows so nothing is distorted. */
+.logoImg {
+  width: auto;
+  object-fit: contain;
+}
+
+.logoWide {
+  height: 46px;
+}
+
+.logoMark {
+  height: 68px;
+}
+
+@keyframes scrollLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Responsive: tablet (768–1023px) — minor scaling only ──────── */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .section {
+    padding: 64px 0 0;
+    min-height: 560px;
+  }
+
+  .logosOuter {
+    padding: 40px 0 48px;
+  }
+
+  .logoItem {
+    padding: 0 36px;
+  }
+}
+
+/* ── Responsive: mobile (<768px) ───────────────────────────────────
+   Pills reuse the exact same physics overlay/component as desktop
+   (see SocialProof.tsx — pillScale is the only viewport-dependent
+   value, applied to geometry only). These rules only touch section
+   height/padding, heading placement, and the logo strip; overflow is
+   clipped here so a tall pile can never visually escape the card. */
+@media (max-width: 767px) {
+  /* The pills settle on a floor just above the logo strip and pile up under
+     the heading. At the old 440px min-height that pile ran straight through
+     the centered heading (12 of 16 pills overlapped it). Give the section
+     room for heading + pile + logos, and pin the heading to the top so the
+     pile has the space below it.
+     700px covers the whole <768 band on purpose. The settle is physics-driven
+     and the pile height varies a lot run to run (measured 190–335px at the
+     same width), so this is sized for the tall tail: at 620px an unlucky
+     settle still touched the heading at 767px. Don't lower it without
+     re-measuring across several reloads — a single run proves nothing. */
+  .section {
+    padding: 40px 0 0;
+    min-height: 700px;
+    overflow: hidden; /* pills must stay inside the card */
+  }
+
+  /* Neutralize the inline flex:1 spacer (SocialProof.tsx) so
+     .headWrap alone grows to fill the space above the logos. */
+  .spacer {
+    flex: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .headWrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8px 24px 0;
+    min-height: 220px;
+  }
+
+  .heading {
+    position: relative;
+    z-index: 10;
+    font-size: clamp(34px, 8.5vw, 40px);
+    line-height: 1.22;
+  }
+
+  .logosOuter {
+    padding: 28px 20px 36px;
+    margin-top: 24px;
+  }
+
+  .logoItem {
+    padding: 0 18px;
+  }
+
+  .logoWide {
+    height: 32px;
+  }
+
+  .logoMark {
+    height: 48px;
+  }
+}
+

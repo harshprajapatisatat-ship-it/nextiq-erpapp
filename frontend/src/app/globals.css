@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Fonts
+     font-matter      → body/description text, nav, buttons, labels (DM Sans)
+     font-season-mix  → every heading (Instrument Serif, ultralight editorial feel)
+     font-label       → uppercase mono labels / eyebrow text (Geist Mono)         */
+  --font-matter: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-season-mix: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-label: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* ── Text colors (zinc scale) */
+  --color-tx: #18181b;
+  --color-tx-secondary: #52525b;
+  --color-tx-tertiary: #71717a;
+  --color-tx-disabled: #a1a1aa;
+  --color-tx-inverse: #fafafa;
+  --color-tx-brand: #09090b;
+  --color-tx-accent: #b45309;
+
+  /* ── Surface colors (backgrounds, cards, hover) */
+  --color-sf: #fafafa;
+  --color-sf-secondary: #f4f4f5;
+  --color-sf-tertiary: #e4e4e7;
+  --color-sf-quaternary: #d4d4d8;
+  --color-sf-inverse: #09090b;
+  --color-sf-accent: #fdcf00;
+
+  /* ── Stroke/border colors */
+  --color-st: #e4e4e7;
+  --color-st-secondary: #f4f4f5;
+  --color-st-inverse: #27272a;
+
+  /* ── Decorative accent palette (badges, pills, icon chips) */
+  --color-accent-yellow: #fdcf00;
+  --color-accent-orange: #ff894a;
+  --color-accent-purple: #d9c9ff;
+  --color-accent-pink: #f2d4da;
+  --color-accent-green: #5adba5;
+  --color-accent-lime: #f3f09b;
+  --color-accent-blue: #8ebfe1;
+
+  /* ── Page background */
+  --color-background: #fafafa;
+  --color-foreground: #09090b;
+}
+
+:root {
+  --background: #fafafa;
+  --foreground: #09090b;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Marquee animation for mobile announcement ticker */
+@keyframes ticker-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.animate-ticker-marquee {
+  animation: ticker-marquee 22s linear infinite;
+}
+
+/* Continuous upward text roll (Contact Us button hover) */
+@keyframes contact-roll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}

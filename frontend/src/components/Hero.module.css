@@ -1,0 +1,555 @@
+/* ════════════════════════════════════════════════
+   Hero — structural recreation of SendPotion.
+   Source-accurate CSS values; Nexiq brand applied.
+   ════════════════════════════════════════════════ */
+
+/* ── Outer section ───────────────────────────── */
+/* No overflow:hidden here so CSS sticky works   */
+/* on the footer section below.                  */
+.hero {
+  position: relative;
+  font-family: var(--font-matter);
+  background: #09090b; /* dark base, visible in footer */
+}
+
+/* ── Clip zone: head + body ──────────────────── */
+/* overflow:hidden clips the growing mask circle. */
+/* The footer is OUTSIDE this element so its     */
+/* CSS sticky is not blocked.                    */
+.clip {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Background fill ─────────────────────────── */
+/* Covers the full clip zone with light colour.  */
+.fill {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #fafafa;
+  border-bottom-left-radius: 35px;
+  border-bottom-right-radius: 35px;
+}
+
+@media (min-width: 768px) {
+  .fill {
+    border-bottom-left-radius: 100px;
+    border-bottom-right-radius: 100px;
+  }
+}
+
+/* ── Mask container (SendPotion: pt-hero-masks) ─ */
+/* Provides its own overflow:hidden + border-    */
+/* radius so the growing circle is clipped with  */
+/* the same rounded bottom as the fill.          */
+.masks {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  border-radius: 35px;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .masks {
+    border-radius: 60px;
+  }
+}
+
+/* ── Dark reveal circle (crisp vector clip-path) ──
+   Fills the whole clip zone; the visible circle is carved out with
+   `clip-path: circle(var(--r) at var(--cx) var(--cy))`, all three
+   variables driven by GSAP (see Hero.tsx). Because clip-path is
+   re-rasterised per frame there is no texture stretching, so the
+   edge stays smooth at every radius — no more jagged "scaled bitmap"
+   look. --r starts at 0 (invisible) and grows past the far corner. */
+.mask {
+  position: absolute;
+  inset: 0;
+  background: #09090b;
+  clip-path: circle(var(--r, 0px) at var(--cx, 50%) var(--cy, 78%));
+  will-change: clip-path;
+}
+
+/* ── Content wrapper (SendPotion: pt-hero-content) */
+.content {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .content {
+    padding: 0 0 60px;
+  }
+}
+
+/* ── Head: 100vh centred (pt-hero-head) ─────── */
+.head {
+  display: flex;
+  height: 100vh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ── Shared container (pt-hero-container) ────── */
+.container {
+  width: 100%;
+  padding: 0 25px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 40px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .container {
+    padding: 0 60px;
+  }
+}
+
+/* ── Heading (pt-hero-header -xl) ───────────── */
+.header {
+  max-width: 450px;
+  margin: 0 auto 1rem;
+  transform: translateZ(0);
+}
+
+@media (min-width: 768px) {
+  .header {
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header {
+    max-width: 50vw;
+  }
+}
+
+.header h1 {
+  font-family: var(--font-season-mix);
+  /* font-weight: 600; */
+  font-size: 80px;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: -0.1rem;
+  color: var(--color-tx);
+}
+
+@media (min-width: 768px) {
+  .header h1 {
+    font-size: 84px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header h1 {
+    font-size: 6vw;
+  }
+}
+
+/* ── Typed cursor ────────────────────────────── */
+.cursor {
+  display: inline-block;
+  font-weight: 300;
+  margin-left: 1px;
+  color: var(--color-tx-tertiary);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Description (pt-hero-text) ─────────────── */
+.subtext {
+  margin: 0px auto 0;
+  max-width: 440px;
+  transform: translateZ(0);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 130%;
+  letter-spacing: -0.02em;
+  color: var(--color-tx-tertiary);
+}
+
+@media (min-width: 768px) {
+  .subtext {
+    margin: 65px auto 0;
+    max-width: 620px;
+    font-size: 24px;
+  }
+}
+
+/* ── CTA (pt-hero-action) ────────────────────── */
+.action {
+  padding: 45px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+  .action {
+    padding-top: 67px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .action {
+    padding-top: 50px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .action {
+    padding-top: 70px;
+  }
+}
+
+/* ── Primary button ──────────────────────────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 52px;
+  padding: 14px 28px;
+  background: linear-gradient(to bottom, #27272a 0%, #09090b 100%);
+  color: #fff;
+  font-family: var(--font-matter);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 9999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .btn {
+    font-size: 17px;
+    min-height: 58px;
+    padding: 16px 36px;
+  }
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btnRipple,
+.btnRipple2 {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.2) 0%, transparent 70%);
+  transform: scale(0);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.btn:hover .btnRipple  { transform: scale(2); }
+.btn:hover .btnRipple2 { transform: scale(2.5); transition-delay: 0.07s; }
+
+.btnInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Secondary button (ghost/outline) ───────── */
+.btnSecondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--color-tx);
+  font-family: var(--font-matter);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 9999px;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1.5px solid rgba(30, 32, 51, 0.22);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .btnSecondary {
+    font-size: 17px;
+    min-height: 58px;
+    padding: 16px 36px;
+  }
+}
+
+.btnSecondary:hover {
+  border-color: rgba(30, 32, 51, 0.45);
+  background: rgba(30, 32, 51, 0.04);
+}
+
+/* ── Body: circular video (pt-hero-body) ─────── */
+.body {
+  margin-top: -100px;
+}
+
+@media (max-height: 440px) {
+  .body {
+    margin-top: -30px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .body {
+    margin-top: -100px;
+  }
+}
+
+/* ── Video circle + rotating orbit ring ──────── */
+/* Wrapper sizes to the circle (fit-content) and centres it; the
+   dashed ring is an absolutely-positioned sibling so it can extend
+   just outside the circle without being clipped by its overflow. */
+.videoWrap {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* White dashed vector ring, drawn on top of the dark circle (near its
+   rim) so the white dashes read against the dark fill, orbiting slowly. */
+.videoRing {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: nx-ring-spin 28s linear infinite;
+}
+
+.videoRingSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .videoRing { animation: none; }
+}
+
+@keyframes nx-ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.video {
+  position: relative;
+  width: 256px; /* ~28% larger than the original 200px, mobile-only */
+  height: 256px;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+@media (min-width: 768px) {
+  .video {
+    width: 395px;
+    height: 395px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .video {
+    width: 494px;
+    height: 494px;
+  }
+}
+
+/* ── Mobile-only widget scale-up (<768px) ──────────────────────
+   The Carousel's outer ring and inner circle both derive from the
+   256px baseWidth above (Carousel.tsx computes itemWidth = baseWidth
+   - fixed 32px padding), so they already grow together and stay
+   concentric — the wrapper's uniform p-4 padding is what keeps the
+   ring and the inner circle centered on each other, and that isn't
+   touched here.
+
+   Below 768px, Carousel.tsx also renders with dotsInline (see
+   Hero.tsx), which moves the pagination dots into the item's own
+   centered flex column (after the description) instead of the
+   absolutely-positioned overlay desktop/tablet still use — that's
+   what actually keeps the dots below the description with no
+   overlap; this block only handles icon/text sizing.
+
+   Icon/text inside are fixed-size Tailwind utilities on the shared
+   Carousel component, so they need an explicit bump to stay
+   legible — sized deliberately smaller than the circle's own ~28%
+   growth (roughly +14–19%) so there's extra breathing room and
+   nothing crowds the curved edge. Desktop/tablet rules above are
+   untouched, so none of this ever applies at ≥768px. */
+@media (max-width: 767px) {
+  .video svg {
+    width: 19px !important;
+    height: 19px !important;
+  }
+
+  .video span {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .video :global(.font-black) {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+  }
+
+  .video p {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+
+/* ════════════════════════════════════════════════
+   Footer — dark, OUTSIDE the clip overflow:hidden
+   so CSS sticky works correctly on desktop.
+   ════════════════════════════════════════════════ */
+
+/* ── Outer scroll container (desktop: 400vh) ─── */
+/* Height = carousel animation distance (300vh) + */
+/* footer height (100vh) = 400vh on desktop.      */
+.footerOuter {
+  background: #09090b;
+  position: relative;
+}
+
+@media (min-width: 1200px) {
+  .footerOuter {
+    height: 400vh;
+  }
+}
+
+/* ── Footer sticky element (pt-hero-footer) ──── */
+.footer {
+  background: #09090b;
+}
+
+@media (min-width: 1200px) {
+  .footer {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+/* ── Headlines wrapper (pt-hero-headlines) ───── */
+/* Mobile: centred block column                  */
+/* Desktop: flex row of 3 × 100%-width panels    */
+.headlines {
+  display: block;
+  margin: -15px auto;
+  padding: 120px 0 180px;
+  width: 350px;
+  color: #fff;
+}
+
+/* The fixed 350px above is wider than .container's content box on phones
+   narrower than ~400px (container adds 25px padding each side), which
+   pushed the whole page sideways. Cap it to the container instead.
+   Deliberately scoped to <768px: the 460px tablet rule and the desktop
+   `width: auto` roll (GSAP measures headlines.offsetWidth) must not
+   inherit a max-width. */
+@media (max-width: 767px) {
+  .headlines {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+
+@media (min-width: 768px) {
+  .headlines {
+    width: 460px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .headlines {
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    width: auto;
+    padding: 0;
+    height: 100vh;
+    will-change: transform;
+  }
+}
+
+/* ── Individual headline (pt-hero-headline) ──── */
+.headline {
+  padding: 15px 0;
+  transform: translateZ(0);
+  opacity: 0.4;
+  transition: opacity 0.4s;
+}
+
+/* Mobile active = bright */
+.headlineActive {
+  opacity: 1 !important;
+}
+
+@media (min-width: 1200px) {
+  .headline {
+    display: block;
+    padding: 0;
+    width: 100%;
+    flex-shrink: 0;
+    text-align: center;
+    opacity: 1;
+    transition: none;
+  }
+
+  /* Desktop active = dimmed (carousel is passing through) */
+  .headlineActive {
+    opacity: 0.4 !important;
+  }
+}
+
+/* ── Headline type (pt-hero-headline h2) ─────── */
+.headline h2 {
+  display: inline-block;
+  font-family: var(--font-season-mix);
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 90%;
+  letter-spacing: -0.05em;
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .headline h2 {
+    font-size: 86px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .headline h2 {
+    font-size: 8.75vw;
+  }
+}
+
+@media (min-width: 1600px) {
+  .headline h2 {
+    font-size: 6.875vw;
+  }
+}

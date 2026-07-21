@@ -1,0 +1,620 @@
+/* ══════════════════════════════════════════════════════════════
+   HowItWorks — scroll-driven section matching SendPotion's
+   "How Potion works" layout frame-by-frame.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Section wrapper ─────────────────────────────────────────── */
+.section {
+  background: #09090b;
+  position: relative;
+  scroll-margin-top: 90px;
+}
+
+/* ── Heading block (~100vh, centered) ────────────────────────── */
+.headBlock {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 32px;
+}
+
+.headText {
+  font-family: var(--font-season-mix);
+  font-size: clamp(72px, 11vw, 128px);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+/* Green pill highlight on brand name — lime green matching reference */
+.headHighlight {
+  display: inline-block;
+  background: #fdcf00;
+  color: #09090b;
+  border-radius: 18px;
+  padding: 4px 22px 12px;
+  line-height: 1;
+}
+
+/* ── Steps grid (300vh = 3 cards × 100vh each) ───────────────── */
+.stepsGrid {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  height: 300vh;
+}
+
+/* ── Left column — sticky, shows active step text ────────────── */
+.leftCol {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 40px 0 72px;
+}
+
+/* Re-trigger animation when step changes via React key prop */
+.stepContent {
+  animation: stepIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stepNum {
+  font-family: var(--font-season-mix);
+  font-size: clamp(100px, 18vh, 210px);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 0 0 -4px;
+}
+
+.stepBody {
+  font-family: var(--font-season-mix);
+  font-size: clamp(28px, 4.5vh, 54px);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.stepDim {
+  font-family: var(--font-matter);
+  font-size: 1.5rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* Red recording dot (Step 1) */
+.recDot {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ef4444;
+  vertical-align: middle;
+  margin: 0 6px 2px;
+}
+
+/* Yellow highlight pill — shared by every step (1, 2, 3).
+   Uses the SAME rounded-rectangle corner as the section heading
+   highlight (.headHighlight: 18px), NOT a full-radius capsule, so
+   the whole section follows one design-system corner. */
+.stepPill {
+  display: inline-block;
+  background: #fdcf00;
+  color: #09090b;
+  border-radius: 18px;
+  padding: 4px 22px 12px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Step 2's pill also sits above descriptive text — give it breathing room */
+.stepPillGap {
+  margin-bottom: 18px;
+}
+
+/* ── Right column — normal flow, 3 × 100vh ───────────────────── */
+.rightCol {
+  /* Normal flex children; total height is 300vh (set by stepsGrid) */
+}
+
+.cardSlot {
+  height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  padding: 20px 16px 20px 8px;
+}
+
+/* ── Shared browser chrome bar ───────────────────────────────── */
+.barChrome {
+  background: #d4d4d8;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.barDark {
+  background: #27272a;
+}
+
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Shared sub-elements ─────────────────────────────────────── */
+.accentBar {
+  height: 5px;
+  background: #09090b;
+  border-radius: 3px;
+  width: 76%;
+  margin: 12px 0 10px;
+}
+
+.menuLine {
+  height: 4px;
+  background: #d4d4d8;
+  border-radius: 2px;
+  width: 100%;
+  margin-bottom: 7px;
+}
+
+/* ══ Card 1 — black, live DotField ══════════════════════════ */
+.card1 {
+  width: 100%;
+  height: 88vh;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background: #09090b;
+}
+
+.card1Inner {
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.c1Body {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  padding: 20px 22px 22px;
+  min-height: 0;
+}
+
+.c1Side {
+  width: 108px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.c1Main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Camera / video placeholder */
+.c1Cam {
+  flex: 1;
+  width: 100%;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #09090b 0%, #18181b 55%, #3f3f46 100%);
+  position: relative;
+  overflow: hidden;
+  min-height: 100px;
+}
+
+.c1CamSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* "Start Recording" green button */
+.c1Btn {
+  padding: 10px 30px;
+  border-radius: 999px;
+  background: #fdcf00;
+  color: #09090b;
+  font-family: var(--font-matter);
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+  cursor: default;
+  user-select: none;
+}
+
+/* ══ Card 2 — cream, voice orbit ══════════════════════════════ */
+.card2 {
+  width: 100%;
+  height: 88vh;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f4f4f5;
+  position: relative;
+}
+
+/* Small heading, top-right corner of card 2 */
+.c2Heading {
+  position: absolute;
+  top: 32px;
+  right: 40px;
+  z-index: 3;
+  color: #18181b;
+  pointer-events: none;
+}
+
+/* Large word pills — absolutely positioned behind browser */
+.wordPill {
+  position: absolute;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-family: var(--font-season-mix);
+  font-size: clamp(32px, 3.8vw, 58px);
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+/* White browser window centered over pills */
+.card2Browser {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 60%;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+}
+
+.c2Body {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px 22px;
+}
+
+.c2Side {
+  width: 88px;
+  flex-shrink: 0;
+}
+
+.c2Main {
+  flex: 1;
+  min-width: 0;
+}
+
+.c2Row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.c2Hey {
+  font-family: var(--font-matter);
+  font-size: 13px;
+  color: #3f3f46;
+  flex-shrink: 0;
+}
+
+.c2Name {
+  background: #09090b;
+  color: #fff;
+  font-family: var(--font-matter);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 12px;
+  flex-shrink: 0;
+}
+
+.dashLine {
+  height: 4px;
+  background: #d4d4d8;
+  border-radius: 2px;
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.bodyLine {
+  height: 4px;
+  background: #e4e4e7;
+  border-radius: 2px;
+  margin-bottom: 9px;
+}
+
+/* ══ Card 3 — lavender, interactive magnet-lines background ═══ */
+.card3 {
+  width: 100%;
+  height: 88vh;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  background-color: #71717a;
+  padding: 36px 28px 36px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Full-bleed grid of pointer-reactive lines, sits behind card3Inner */
+.c3MagnetBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.card3Inner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.c3Body {
+  flex: 1;
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.c3TopBar {
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+/* Single video, fills the rest of the panel */
+.c3Single {
+  flex: 1;
+  border-radius: 7px;
+  overflow: hidden;
+  position: relative;
+  min-height: 60px;
+}
+
+.c3SingleVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ══ Card 1 — in-browser visiting card → OCR → CRM demo loop ═══
+   A single dark browser window (reusing the shared BrowserBar),
+   occupying ~80% of the card. Everything below is keyed off one
+   7s animation-duration so it stays in sync and loops seamlessly.
+   ═══════════════════════════════════════════════════════════════ */
+
+.c1Frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10%;
+  pointer-events: none;
+}
+
+.c1Window {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.c1WinBody {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.c1WinVideo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Responsive — tablet (≤1024px) and mobile (≤768px).
+   .stepsGrid switches to a single grid column, which auto-stacks
+   .leftCol above .rightCol as separate rows. .leftCol keeps its
+   `position: sticky`, so it now pins above the scrolling card
+   stack instead of beside it — the existing IntersectionObserver
+   step-swap logic in HowItWorks.tsx keeps working unchanged.
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .headBlock {
+    min-height: 38vh;
+    padding: 0 24px;
+  }
+
+  .headText {
+    font-size: clamp(48px, 9vw, 96px);
+  }
+
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .leftCol {
+    height: 45vh;
+    padding: 0 24px;
+  }
+
+  .stepNum {
+    font-size: clamp(64px, 14vh, 160px);
+  }
+
+  .stepBody {
+    font-size: clamp(24px, 3.6vh, 42px);
+  }
+
+  .stepDim {
+    font-size: 1.125rem;
+  }
+
+  .cardSlot {
+    height: auto;
+    padding: 16px;
+  }
+
+  .card1,
+  .card2,
+  .card3 {
+    height: 70vh;
+  }
+
+  .card2Browser {
+    width: 80%;
+  }
+}
+
+@media (max-width: 768px) {
+  .headBlock {
+    min-height: 30vh;
+  }
+
+  .headText {
+    font-size: clamp(40px, 10vw, 72px);
+  }
+
+  .leftCol {
+    height: 38vh;
+    padding: 0 16px;
+  }
+
+  .stepNum {
+    font-size: clamp(52px, 12vh, 120px);
+  }
+
+  .stepBody {
+    font-size: clamp(20px, 3.2vh, 32px);
+  }
+
+  .cardSlot {
+    padding: 12px;
+  }
+
+  .card1,
+  .card2,
+  .card3 {
+    height: 62vh;
+    border-radius: 16px;
+  }
+
+  .c2Heading {
+    top: 20px;
+    right: 20px;
+    font-size: clamp(14px, 3.2vw, 22px) !important;
+  }
+
+  .card2Browser {
+    width: 92%;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Mobile stacked steps (<768px) — rendered instead of .stepsGrid
+   (see the isMobile branch in HowItWorks.tsx). Each card keeps its
+   own animation/video untouched; only the surrounding layout and
+   text sizing are new. .card1/.card2/.card3 still get their height
+   from the ≤768px rule above (unchanged), so cards stay visually
+   consistent with the rest of the mobile pass.
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 767px) {
+  .mobileSteps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    padding: 8px 22px 88px;
+  }
+
+  .mobileStepBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .mobileStepText {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .mobileStepText .stepNum {
+    font-size: clamp(40px, 15vw, 64px);
+    margin: 0 0 4px;
+  }
+
+  .mobileStepText .stepBody {
+    font-size: clamp(21px, 6vw, 28px);
+    line-height: 1.3;
+  }
+
+  .mobileStepText .stepDim {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* .stepPill uses white-space:nowrap on desktop, where the container
+     is wide relative to font-size. At mobile widths a long nowrap pill
+     ("Break Language Barriers") can run past the card edge — let it
+     wrap here so nothing overflows or gets clipped. */
+  .mobileStepText .stepPill {
+    white-space: normal;
+  }
+
+  .mobileCardWrap {
+    width: 100%;
+  }
+}
