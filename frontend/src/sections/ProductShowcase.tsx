@@ -61,7 +61,7 @@ export default function ProductShowcase() {
             <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
             <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
             <span className="w-3 h-3 rounded-full bg-[#28c840]" />
-            <span className="ml-4 text-white/30 text-[12px] font-matter">nexiq.app / automations</span>
+            <span className="ml-4 text-white/30 text-[12px] font-matter">nextiq.app / automations</span>
           </div>
 
           {/* App layout */}

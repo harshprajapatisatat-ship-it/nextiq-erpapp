@@ -93,7 +93,7 @@ export default function TrustedBy() {
       <div className={styles.inner}>
         <h2 className={styles.heading}>Trusted by 13,000+ businesses</h2>
         <p className={styles.subheading}>
-          Teams use Nexiq to automate lead capture, CRM enrichment, support operations, and ERPNext workflows.
+          Teams use NextIQ to automate lead capture, CRM enrichment, support operations, and ERPNext workflows.
         </p>
       </div>
 

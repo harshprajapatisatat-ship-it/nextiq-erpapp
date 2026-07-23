@@ -17,8 +17,8 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Nexiq",
-  description: "Nexiq",
+  title: "NextIQ",
+  description: "NextIQ",
 };
 
 export default function RootLayout({

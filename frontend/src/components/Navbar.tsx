@@ -83,7 +83,7 @@ function NewBadge() {
 
 /* Announcement copy, shared by the desktop bar and the mobile ticker.
    ANNOUNCEMENT_TITLE is what the "coming soon" modal is headed with. */
-const ANNOUNCEMENT_TEXT = "Nexiq introduces ERPNext Automation for modern businesses";
+const ANNOUNCEMENT_TEXT = "NextIQ introduces ERPNext Automation for modern businesses";
 const ANNOUNCEMENT_TITLE = "ERPNext Automation";
 
 function AnnouncementLink({ onClick }: { onClick: () => void }) {
@@ -253,7 +253,7 @@ function PlatformMegaMenu({
               <div className="flex flex-col flex-1 p-5">
                 <div className="flex flex-col justify-between gap-2.5 h-full">
                   <h3 className="font-matter font-medium text-[18px] text-[#18181b]">
-                    Nexiq Platform
+                    NextIQ Platform
                   </h3>
                   <p className="font-matter text-[14px] text-[#71717a]">
                     AI-powered business automation for ERPNext. Scan visiting cards, create leads, enrich contacts, and resolve support tickets from a single platform.
@@ -527,7 +527,7 @@ export default function Navbar() {
                 <a href="/" className="relative flex items-center gap-2">
                   <Image
                     src="NEXTIQ.png"
-                    alt="Nexiq"
+                    alt="NextIQ"
                     width={202}
                     height={32}
                     className="w-auto h-4"
